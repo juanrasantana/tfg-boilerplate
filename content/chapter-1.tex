@@ -1,2 +1,109 @@
 \chapter{Capítulo 1}
 \label{chap:chapter-1}
+
+Este capítulo sirve como guía de referencia para insertar los elementos más comunes en la memoria del Trabajo de Fin de Grado, manteniendo la coherencia visual de la plantilla.
+
+\section{Estructura del documento y formato de texto}
+\label{sec:estructura}
+
+Este es un ejemplo de una sección de primer nivel, pero podemos anidar contenido en subsecciones.
+
+\subsection{Formato básico y notas al pie}
+\label{subsec:formato}
+En el texto técnico es muy común necesitar destacar palabras en \textbf{negrita}, utilizar \textit{cursiva} para enfatizar o para términos en otros idiomas, y emplear fuente monoespaciada para \texttt{comandos de código}, nombres de variables o rutas de archivos. 
+
+Si necesitas hacer una aclaración secundaria o añadir una URL sin utilizar la bibliografía, puedes usar una nota al pie de página\footnote{Este es un ejemplo de nota al pie de página. LaTeX se encarga automáticamente de numerarla y colocarla en la parte inferior.}. 
+
+También tienes disponible el paquete de acrónimos. La primera vez que lo llames escribirá el nombre completo, como \ac{IoT}, y las siguientes veces solo las siglas, como \ac{IoT}. Si quisieras utilizar el formato plural (siempre que lo edites correctamente en la lista de acrónimos), entonces utilizarías \acp{IoT}.
+
+\subsection{Citas y bibliografía}
+Para apoyar los argumentos científicos, referenciamos los documentos del archivo \texttt{bibliography.bib}. Una cita numérica estándar se realiza de esta forma \cite{example}. 
+
+Además, disponemos de un comando personalizado llamado \texttt{\textbackslash paperref} que imprime el título del artículo seguido de su referencia numérica: \paperref{example}.
+
+Si quieres destacar un texto o cita literal, puedes utilizar el entorno personalizado \texttt{modernquotes}:
+
+\begin{modernquotes}
+Este es un ejemplo del bloque de citas personalizado. Destaca el texto con un fondo gris suave y una línea lateral con el color principal de la plantilla, ideal para definiciones o citas de entrevistas.
+\end{modernquotes}
+
+
+\section{Figuras y Referencias Cruzadas}
+\label{sec:figuras}
+
+Una regla de oro en textos académicos es no decir "en la siguiente figura" o "en la figura de arriba", sino referenciarla mediante su etiqueta (\textit{label}). \textbf{Siempre hay que referenciar las figuras que se incluyan en el texto}. Además, se deben explicar para facilitar la lectura.
+
+Gracias al paquete \texttt{cleveref}, configurado en español en esta plantilla, no tienes que escribir "figura", "tabla", "código" o "sección" a mano. Basta con usar \texttt{\textbackslash cref\{\}} y podemos enlazar a la \cref{sec:estructura}, a la \cref{subsec:formato} o a la \cref{fig:ejemplo-simple}, por ejemplo.
+
+\subsection{Figuras simples}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figures/LogoUC.png}
+    \caption{Ejemplo de una figura simple centrada.}
+    \label{fig:ejemplo-simple}
+\end{figure}
+
+\subsection{Figuras dobles (Subfiguras)}
+A menudo es necesario comparar dos imágenes poniéndolas lado a lado, etiquetadas como a) y b). También se puede utilizar para reducir espacio incluyendo varias imágenes.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/LogoUC.png}
+        \caption{Contexto de la primera subfigura.}
+        \label{fig:sub-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/LogoUC.png}
+        \caption{Contexto de la segunda subfigura.}
+        \label{fig:sub-b}
+    \end{subfigure}
+    \caption{Ejemplo de figura doble. Podemos referenciar la imagen general en la \cref{fig:doble}, o referenciar partes individuales como la \cref{fig:sub-a} o la \cref{fig:sub-b}.}
+    \label{fig:doble}
+\end{figure}
+
+
+\section{Tablas y fragmentos de código}
+\label{sec:tablas-codigo}
+
+\subsection{Tablas profesionales}
+En artículos científicos y tesis se recomienda el uso del paquete \texttt{booktabs}. Para mejorar el formato, normalmente las tablas no deben tener líneas divisorias verticales, solo líneas horizontales de distintos grosores (\texttt{\textbackslash toprule}, \texttt{\textbackslash midrule}, \texttt{\textbackslash bottomrule}).
+
+Además, la plantilla incluye tipos de columna especiales que permiten definir el ancho de la celda y controlar la alineación horizontal manteniendo el centrado vertical. Disponemos de \texttt{M\{ancho\}} para centrar el texto y de \texttt{L\{ancho\}} para alinearlo a la izquierda, evitando que un texto largo desconfigure los márgenes. Fíjate en la \cref{tab:ejemplo-booktabs}.
+
+\begin{table}[H]
+    \centering
+    \caption{Ejemplo de tabla profesional usando el paquete booktabs.}
+    \label{tab:ejemplo-booktabs}
+    \begin{tabular}{l M{4cm} L{5cm} c}
+        \toprule
+        \textbf{Módulo} & \textbf{Texto Centrado (M)} & \textbf{Texto a la Izquierda (L)} & \textbf{Estado} \\
+        \midrule
+        Módulo A & Esta celda usa la columna M, ideal para textos cortos o títulos. & Esta celda usa la columna L. Si el texto es largo, hará un salto de línea automático manteniéndose alineado a la izquierda. & Activo \\
+        Módulo B & Tareas de mantenimiento. & Optimización de consultas en la base de datos y limpieza de código. & Pausado \\
+        Módulo C & Análisis de métricas. & Monitorización de tiempos de respuesta del servidor en el entorno local. & Activo \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Fragmentos de código (Listings)}
+La plantilla configura el paquete \texttt{listings} para mostrar código con color de fondo y resaltado de sintaxis. Automáticamente llamará "Cód." al texto del identificador.
+
+\begin{lstlisting}[language=Python, caption={Ejemplo de inserción de código fuente.}, label={lst:ejemplo-python}]
+def calcular_media(valores):
+    """
+    Python example.
+    """
+    if not valores:
+        return 0
+    return sum(valores) / len(valores)
+
+# run
+resultado = calcular_media([10, 20, 30])
+print(f"La media es {resultado}")
+\end{lstlisting}
+
+Por supuesto, también podemos referenciarlo en el texto: el \cref{lst:ejemplo-python} muestra una función sencilla en lenguaje Python.

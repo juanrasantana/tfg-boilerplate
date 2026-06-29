@@ -85,6 +85,7 @@
 \usepackage{graphicx} % for \resizebox
 \usepackage{pdflscape} % put tables in horizontal
 \usepackage{varwidth}
+\usepackage{subcaption}
 % **************************************************
 % Custom Setup
 % **************************************************
@@ -106,6 +107,7 @@
 
 % New column type for centered fixed-width columns in tables
 \usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}} % left, middle-aligned vertical
 \newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}} % middle-aligned vertically
 \newcolumntype{B}[1]{>{\centering\arraybackslash}b{#1}} % bottom-aligned vertically
 
@@ -143,6 +145,8 @@
 \Crefname{figure}{Figura}{Figuras}
 \crefname{table}{tabla}{tablas}
 \Crefname{table}{Tabla}{Tablas}
+\crefname{listing}{Código}{códigos}
+\Crefname{listing}{Código}{Códigos}
 \crefname{section}{sección}{secciones}
 \Crefname{section}{Sección}{Secciones}
 \crefname{subsection}{sección}{secciones}
