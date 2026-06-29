@@ -1,0 +1,151 @@
+% !TEX root = doc.tex
+
+
+% **************************************************
+% Files' Character Encoding
+% **************************************************
+\PassOptionsToPackage{utf8}{inputenc}
+\usepackage{inputenc}
+
+
+% **************************************************
+% Information and Commands for Reuse
+% **************************************************
+\newcommand{\docTitle}{Titulo (español)}
+\newcommand{\docTitleEN}{Título (inglés)}
+\newcommand{\docAuthor}{Autor}
+\newcommand{\docSupervisor}{Director}
+\newcommand{\docCoSupervisor}{Co-director}
+\newcommand{\docDate}{Month - Year}
+\newcommand{\docSubject}{Grado en Ingeniería Informática}
+\newcommand{\docUniversity}{Universidad de Cantabria}
+\newcommand{\docUniversityInstitute}{Facultad\strut \\de\strut \\Ciencias}
+
+
+% **************************************************
+% Debug LaTeX Information
+% **************************************************
+%\listfiles
+
+
+% **************************************************
+% Load and Configure Packages
+% **************************************************
+\usepackage[spanish, es-tabla, es-noshorthands]{babel} % babel system, adjust the language of the content
+\PassOptionsToPackage{% setup clean thesis style
+    figuresep=colon,%
+    hangfigurecaption=false,%
+    hangsection=true,%
+    hangsubsection=true,%
+    sansserif=false,%
+    configurelistings=true,%
+    colorize=full,%
+    colortheme=bluemagenta,%
+    configurebiblatex=true,%
+    bibsys=biber,%
+    bibfile=bibliography,%
+    % bibstyle=alphabetic,%
+    bibstyle=numeric,% Referencia numérica
+    %bibsorting=nty,%
+    bibsorting=none,% Orden de aparición
+}{cleanthesis}
+\usepackage{cleanthesis}
+
+\hypersetup{% setup the hyperref-package options
+    pdftitle={\docTitle},    %   - title (PDF meta)
+    pdfsubject={\docSubject},%   - subject (PDF meta)
+    pdfauthor={\docAuthor},    %   - author (PDF meta)
+    plainpages=false,           %   -
+    colorlinks=false,           %   - colorize links?
+    pdfborder={0 0 0},          %   -
+    breaklinks=true,            %   - allow line break inside links
+    bookmarksnumbered=true,     %
+    bookmarksopen=true          %
+}
+
+% With this we remove the default numbering in the center of the sheets. Should be set by cleanthesis when the option twoside=false is set to false in document preamble.
+\cfoot[]{}
+
+% **************************************************
+% Other Packages
+% **************************************************
+\usepackage{scrhack}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{eurosym}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{xspace} % Avoid changes to remove spaces
+\usepackage{float} % Use H (here) in tables
+\usepackage{mdframed} % Para boxes and frames
+% Use \cref directly instead of ref to improve text reference (no need  to write figure or table in text)
+\usepackage[nameinlink]{cleveref}
+\usepackage[table]{xcolor}
+\usepackage{graphicx} % for \resizebox
+\usepackage{pdflscape} % put tables in horizontal
+\usepackage{varwidth}
+% **************************************************
+% Custom Setup
+% **************************************************
+\usepackage{acro}
+\input{acronym-list}
+
+% Macro to display publication reference with title
+\newcommand{\paperref}[1]{\citefield{#1}{title} \cite{#1}}
+
+% Override the biblatex options safely:
+\ExecuteBibliographyOptions{
+  maxbibnames=99,
+  minbibnames=1,
+  maxcitenames=99,
+  mincitenames=1,
+  sorting=none,
+  url=true
+}
+
+% New column type for centered fixed-width columns in tables
+\usepackage{array}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}} % middle-aligned vertically
+\newcolumntype{B}[1]{>{\centering\arraybackslash}b{#1}} % bottom-aligned vertically
+
+% new style for quotes
+\newmdenv[
+  topline=false, bottomline=false, rightline=false, % Solo línea izquierda
+  linewidth=3pt,
+  linecolor=ctcolormain, % Color de la línea
+%   linecolor=ctcoloraccessory,
+  backgroundcolor=ctcolorgray!10, % Fondo gris suave
+  innertopmargin=10pt, innerbottommargin=10pt,
+  innerleftmargin=15pt,
+  skipabove=15pt, skipbelow=15pt
+]{modernquotes}
+
+% Styling Listings
+\lstset{
+        tabsize=2,
+        backgroundcolor=\color[HTML]{F0F0F0},
+        captionpos=b,
+        basicstyle=\ttfamily,
+        columns=fixed,
+        extendedchars=true,
+        breaklines=true,
+        prebreak = \raisebox{0ex}[0ex][0ex]{\ensuremath{\hookleftarrow}},
+        showtabs=false,
+        showspaces=false,
+        keywordstyle=\bfseries\color[HTML]{007020},
+        commentstyle=\itshape\color[HTML]{60A0B0},
+        stringstyle=\color[HTML]{4070A0},
+}
+
+% Write also the reference type before the reference in Spanish with cref)
+\crefname{figure}{figura}{figuras} % así no escribe fig. en vez de figure
+\Crefname{figure}{Figura}{Figuras}
+\crefname{table}{tabla}{tablas}
+\Crefname{table}{Tabla}{Tablas}
+\crefname{section}{sección}{secciones}
+\Crefname{section}{Sección}{Secciones}
+\crefname{subsection}{sección}{secciones}
+\Crefname{subsection}{Sección}{Secciones}
+\crefname{subsubsection}{sección}{secciones}
+\Crefname{subsubsection}{Sección}{Secciones}
