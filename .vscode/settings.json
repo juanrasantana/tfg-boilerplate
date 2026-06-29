@@ -1,0 +1,22 @@
+{
+    "latex-workshop.latex.outDir": "%DIR%/output",
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "latexmk (usando .latexmkrc)",
+            "tools": [
+                "latexmk_custom"
+            ]
+        }
+    ],
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk_custom",
+            "command": "latexmk",
+            "args": [
+                "-r",
+                "%DIR%/.latexmkrc",
+                "%DOC%"
+            ]
+        }
+    ]
+}
