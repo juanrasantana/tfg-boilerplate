@@ -1,5 +1,7 @@
 {
     "latex-workshop.latex.outDir": "%DIR%/output",
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.latex.recipe.default": "latexmk (usando .latexmkrc)",
     "latex-workshop.latex.recipes": [
         {
             "name": "latexmk (usando .latexmkrc)",
